@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPU SGPA Calculator</title>
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+
+
+</head>
+
+<body>
+
+<nav>
+
+
+<div class="logo">
+    CareerLens
+</div>
+
+<ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/sgpa">SGPA Calculator</a></li>
+</ul>
+
+
+</nav>
+
+<div class="sgpa-container">
+
+
+<h1>Unofficial GGSIPU SGPA Calculator</h1>
+
+<br>
+
+<h3>Select Number of Subjects (1-12)</h3>
+
+<input
+    type="number"
+    id="subjectCount"
+    min="1"
+    max="13"
+    value="5">
+
+<button
+    type="button"
+    onclick="generateSubjects()">
+    Generate Subjects
+</button>
+
+<br><br>
+
+<form method="POST">
+
+    <input
+        type="hidden"
+        name="subject_count"
+        id="subject_count_hidden">
+
+    <table>
+
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Credits</th>
+        </tr>
+
+        <tbody id="subjectsContainer">
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <button type="submit">
+        Calculate SGPA
+    </button>
+
+</form>
+
+{% if sgpa %}
+
+<div class="result-card">
+
+    <h2>Your SGPA</h2>
+
+    <h1>{{ sgpa }}</h1>
+
+    <br>
+
+    <h3>
+        Total Credits : {{ total_credits }}
+    </h3>
+
+    {% if backlog %}
+
+    <h3 style="color:red;">
+        Backlog Detected
+    </h3>
+
+    {% else %}
+
+    <h3 style="color:lightgreen;">
+        All Subjects Cleared
+    </h3>
+
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+
+</div>
+
+<script>
+
+function generateSubjects() {
+
+    let count =
+    document.getElementById(
+        "subjectCount"
+    ).value;
+
+    document.getElementById(
+        "subject_count_hidden"
+    ).value = count;
+
+    let container =
+    document.getElementById(
+        "subjectsContainer"
+    );
+
+    container.innerHTML = "";
+
+    for(let i = 1; i <= count; i++) {
+
+        container.innerHTML += `
+
+        <tr>
+
+            <td>
+                Subject ${i}
+            </td>
+
+            <td>
+                <input
+                    type="number"
+                    name="m${i}"
+                    min="0"
+                    max="100"
+                    required>
+            </td>
+
+            <td>
+                <input
+                    type="number"
+                    name="c${i}"
+                    min="1"
+                    required>
+            </td>
+
+        </tr>
+
+        `;
+    }
+}
+
+generateSubjects();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerLens</title>
+
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+    CareerLens
+</div>
+
+<ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/sgpa">SGPA Calculator</a></li>
+</ul>
+
+
+</nav>
+
+<section class="hero">
+
+
+<div class="hero-left">
+
+    <h1>AI Placement Predictor</h1>
+
+    <p>
+        Predict placement chances using Machine Learning
+        based on CGPA, internships, projects and skills.
+    </p>
+
+</div>
+
+<div class="hero-right">
+
+    <div class="predict-card">
+
+        <h2>Placement Predictor</h2>
+
+        <form action="/predict" method="POST">
+
+            <input type="number" step="0.01"
+                   name="cgpa"
+                   placeholder="CGPA"
+                   required>
+
+            <input type="number"
+                   name="projects"
+                   placeholder="Projects"
+                   required>
+
+            <input type="number"
+                   name="internships"
+                   placeholder="Internships"
+                   required>
+
+            <input type="number"
+                   name="coding"
+                   placeholder="Coding Score"
+                   required>
+
+            <input type="number"
+                   name="communication"
+                   placeholder="Communication Score"
+                   required>
+
+            <input type="number"
+                   name="aptitude"
+                   placeholder="Aptitude Score"
+                   required>
+
+            <button type="submit">
+                Predict Placement
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result-card">
+
+            <h2>{{ probability }}%</h2>
+
+            <h3>{{ result }}</h3>
+
+        </div>
+
+        {% endif %}
+
+        {% if recommendation %}
+
+        <div class="recommendation-card">
+
+            <h3>Recommendation</h3>
+
+            <p>{{ recommendation }}</p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+</section>
+
+{% if result %}
+
+<section class="analytics">
+
+    <h2>Your Performance Analysis</h2>
+
+    <div class="graph-card">
+
+        <canvas id="performanceChart"></canvas>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+{% if result %}
+
+<script>
+
+const ctx = document.getElementById('performanceChart');
+
+new Chart(ctx, {
+    type: 'bar',
+
+    data: {
+        labels: [
+            'CGPA',
+            'Projects',
+            'Internships',
+            'Coding',
+            'Communication',
+            'Aptitude'
+        ],
+
+        datasets: [{
+            label: 'Your Scores',
+
+            data: [
+    Number("{{ cgpa }}"),
+    Number("{{ projects }}"),
+    Number("{{ internships }}"),
+    Number("{{ coding }}"),
+    Number("{{ communication }}"),
+    Number("{{ aptitude }}")
+],
+
+            backgroundColor: [
+                '#38bdf8',
+                '#0ea5e9',
+                '#0284c7',
+                '#06b6d4',
+                '#14b8a6',
+                '#22c55e'
+            ],
+
+            borderWidth: 1
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        plugins: {
+            legend: {
+                labels: {
+                    color: 'white'
+                }
+            }
+        },
+
+        scales: {
+
+            y: {
+                beginAtZero: true,
+
+                ticks: {
+                    color: 'white'
+                },
+
+                grid: {
+                    color: '#334155'
+                }
+            },
+
+            x: {
+
+                ticks: {
+                    color: 'white'
+                },
+
+                grid: {
+                    color: '#334155'
+                }
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endif %}
+
+</body>
+
+</html>
